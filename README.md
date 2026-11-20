@@ -1,3 +1,7 @@
+
+<img width="1368" height="784" alt="Gemini_Generated_Image_5q4dvp5q4dvp5q4d" src="https://github.com/user-attachments/assets/f6725ee3-4061-433c-b77c-63f08f8c6258" />
+
+
 # DD2VR - Dragon's Dogma 2 VR  (1.0.0-beta10)
 
 A standalone VR mod for Dragon's Dogma 2 (current Steam build). One file, `dxgi.dll`, plus an OpenXR loader in its own
