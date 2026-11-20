@@ -3,9 +3,9 @@
 <img width="2052" height="1176" alt="dd2" src="https://github.com/user-attachments/assets/896fb805-282c-426c-9b83-3624de321835" />
 <div align="center">
 
-# 🐉 Dragon's Dogma 2 VR (DD2VR)
+# 🐉 Dragon's Dogma 2 VR (DD2VR) 🐉
 
-**Full VR for Dragon's Dogma 2 on PC**
+**Full VR for Dragon's Dogma 2 on PC With the Expansion**
 
 Real stereo 3D · head tracking · first person · head aim · world-space HUD · in-headset panel · any OpenXR headset
 
@@ -17,8 +17,9 @@ Real stereo 3D · head tracking · first person · head aim · world-space HUD �
 
 ## 📦 Install
 
-1. Copy `dxgi.dll` and the `DD2VR` folder from the `mod` folder next to `DD2.exe`.
-2. Start your VR software (Pimax Play, SteamVR, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
+1. Remove reframework vr files the openvr or openxr loader , keep dinput8.dll
+2. Copy `dxgi.dll` and the `DD2VR` folder from the `mod` folder next to `DD2.exe`.
+3. Start your VR software (Pimax Play, SteamVR, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
 
 REFramework can stay installed, but remove its VR files (`openxr_loader.dll`, `openvr_api.dll` and its VR scripts).
 To uninstall, delete `dxgi.dll` and the `DD2VR` folder.
