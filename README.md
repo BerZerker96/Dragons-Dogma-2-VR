@@ -13,6 +13,9 @@ Real stereo 3D · head tracking · first person · head aim · world-space HUD �
 
 </div>
 
+<img width="8549" height="1334" alt="dd2vr_20261127_205921_801" src="https://github.com/user-attachments/assets/bca2a386-3e44-454f-a183-8725d6120a49" />
+
+
 ---
 
 ## 📦 Install
