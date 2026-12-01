@@ -19,8 +19,10 @@ Real stereo 3D · head tracking · first person · head aim · world-space HUD �
 ---
 
 ## 📦 Install
+:warning::warning:Main Rerframework --- Dinput8.dll --- is needed for this vr mod to Function:warning::warning:
+:warning::warning:Main Rerframework --- Dinput8.dll --- is needed for this vr mod to Function:warning::warning:
 
-1. Remove reframework vr files the openvr or openxr loader , keep dinput8.dll
+1. Remove reframework vr files the openvr or openxr loader , keep dinput8.dll it is needed so vr mod bypasses the integreity checks
 2. Copy `dxgi.dll` and the `DD2VR` folder from the `mod` folder next to `DD2.exe`.
 3. Start your VR software (Pimax Play, SteamVR, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
 
