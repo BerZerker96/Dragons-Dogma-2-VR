@@ -33,7 +33,7 @@ To uninstall, delete `dxgi.dll` and the `DD2VR` folder.
 
 ## ⚠️ Read this before playing or reporting
 
-- **Use DD2VR on its own.** REFramework is fine; other camera / VR mods, ReShade and overlays that hook the game
+- **Use DD2VR on its own.** and  REFramework  ; other camera / VR mods, ReShade and overlays that hook the game
   (RTSS, Discord, OBS game capture) are not.
 - **In your VR software:** full field of view, and **motion smoothing off** (Smart Smoothing, ASW, SteamVR smoothing).
 - **In the game:** windowed or borderless, **frame generation off**. Upscaling (DLSS / FSR / XeSS) is fine.
