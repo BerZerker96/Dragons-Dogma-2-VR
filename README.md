@@ -22,12 +22,19 @@ Real stereo 3D · head tracking · first person · head aim · world-space HUD �
 :warning::warning:Main Rerframework --- Dinput8.dll --- is needed for this vr mod to Function:warning::warning:
 https://github.com/praydog/REFramework-nightly/releases
 
-1. Remove reframework vr files the openvr or openxr loader , keep dinput8.dll it is needed so vr mod bypasses the integreity checks
-2. Copy `dxgi.dll` and the `DD2VR` folder from the `mod` folder next to `DD2.exe`.
-3. Start your VR software (Pimax Play, SteamVR, Virtual Desktop, Oculus …), then start the game. VR starts by itself.
+1. Install **REFramework** for Dragon's Dogma 2 ([praydog/REFramework](https://github.com/praydog/REFramework)): its
+   `dinput8.dll` goes next to `DD2.exe`. DD2VR needs it (see below).
+2. Copy everything in the zip's top folder next to `DD2.exe`: `dxgi.dll`, the `DD2VR` folder, and the `reframework`
+   folder (it holds only `plugins\DD2VR_reframework_ready.dll` and merges into REFramework's own folder).
+   - The plugin tells DD2VR when REFramework has finished starting. DD2VR changes the engine only after that, so a
+     slow first start does not end the game. If it is missing, DD2VR puts it there itself and waits for 5 s of game
+     frames instead.
+3. Start your VR software (Pimax Play, SteamVR, Virtual Desktop, Oculus 鈥?, then start the game. VR starts by itself.
 
-REFramework can stay installed, but remove its VR files (`openxr_loader.dll`, `openvr_api.dll` and its VR scripts).
-To uninstall, delete `dxgi.dll` and the `DD2VR` folder.
+`DD2VR\dd2vr_config.txt` comes preconfigured (the defaults, frame rate locked to the headset). When you update
+DD2VR, skip that file to keep your own settings.
+
+To uninstall, delete `dxgi.dll`, the `DD2VR` folder and `reframework\plugins\DD2VR_reframework_ready.dll`.
 
 ---
 
@@ -42,6 +49,20 @@ To uninstall, delete `dxgi.dll` and the `DD2VR` folder.
 - **Reporting:** VR panel → **Advanced** → *Mark this moment in the log*, then *Make a report folder*. Send that folder.
 
 ---
+⚠️⚠️⚠️ Before you play
+
+- **REFramework is required.** Dragon's Dogma 2 closes itself on purpose when its code is changed ("An unhandled
+  exception occurred" a few seconds after start). REFramework turns that check off. Without it DD2VR stays off and
+  tells you so; the game then runs normally on the monitor.
+- **Use DD2VR as the only VR mod.** Keep REFramework. If its VR files (`openxr_loader.dll`, `openvr_api.dll`) sit next
+  to DD2.exe, DD2VR keeps them from loading so REFramework's own VR does not start; removing them and its VR scripts is
+  still cleaner. Other camera / VR mods, ReShade, speed hacks and overlays that hook the game (RTSS, Discord, OBS
+  game capture) break VR.
+- **In your VR software:** full field of view, motion smoothing off.
+- **In the game:** windowed or borderless. Upscaling (DLSS / FSR / XeSS) is fine, and you can switch it in the game's
+  graphics options while VR runs, in every 3D mode including Reconstruct 3D. **Frame generation** cannot work in VR: DD2VR switches it off while VR runs
+  (**Graphics ?Game frame generation off in VR**).
+
 
 ## 🎮 Controls
 
@@ -72,13 +93,14 @@ resolution in use and your fps at the top right.
 
 Pick one in **View → Stereo method**. You can switch while playing (`F8`).
 
-| Method | What it does |
-|---|---|
-| **Stereo** | The default. The game draws both eyes from the same moment, every frame. Real 3D, costs about 2× GPU. |
-| **Synced** | One eye per frame, with the game clock held for the second eye. Both eyes still show the same moment. |
-| **AER** | One eye per frame, alternating. Cheapest 3D. |
-| **Head** | One head-tracked picture, no 3D. |
-| **Screen** | The game on a flat virtual screen. |
+| Method | What it does | Cost |
+|---|---|---|
+| **AER** (default) | One eye per frame, alternating. | Cheapest 3D |
+| **Synced** | One eye per frame, game clock held for the second eye: both eyes show the same moment. | Cheap |
+| **Stereo** | The game draws both eyes from the same moment, every frame. | About 2脳 GPU |
+| **Reconstruct** | The game draws one centre view; DD2VR rebuilds both eyes from it and its depth. The game's shadows, TAA and AO work normally. | Full frame rate |
+| **Head** | One head-tracked picture, no 3D. | Lowest |
+| **Screen** | The game on a flat virtual screen. | Lowest |
 
 ---
 
@@ -104,12 +126,12 @@ Pick one in **View → Stereo method**. You can switch while playing (`F8`).
 
 | Tab | What's there |
 |---|---|
-| **View** | Stereo method, world scale, eye distance · **Performance:** frame cap, foveated rendering, headset refresh |
+| **View** | Stereo method, reconstruction, VR resolution, world scale, eye distance, performance (frame cap, foveated rendering) |
 | **Camera** | Decoupled pitch, shake filter, camera offsets, head aim, first person |
-| **HUD** | HUD size, depth and height, hide HUD |
-| **Graphics** | Render scale, sharpening, upscaler jitter, shadows, edge fill |
-| **Screen** | Flat screen and panel size / distance, REFramework menu at start-up |
-| **Advanced** | Near clip, culling margin, eye alignment, report tools |
+| **HUD** | HUD size, depth, position, convergence, hide HUD |
+| **Graphics** | Sharpening, shadows, upscaler jitter, edge fill |
+| **Screen** | Flat screen and panel size / distance, desktop mirror |
+| **Advanced** | Reconstruction fine tuning, near clip, eye alignment, report tools |
 | **Hotkeys** | Every key and gamepad combination |
 
 Settings are saved in `DD2VR\dd2vr_config.txt`. Delete it to get the defaults back.
