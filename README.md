@@ -17,6 +17,7 @@ Real stereo 3D · head tracking · first person · head aim · world-space HUD �
 
 
 ---
+⚠️⚠️⚠️ create your characters first and pawn and save before starting the game in vr
 
 ## 📦 Install
 :warning::warning:Main Rerframework --- Dinput8.dll --- is needed for this vr mod to Function:warning::warning:
